@@ -21,7 +21,7 @@ $('.fcount').textContent=n+(n===1?' plan':' plans');$('.none').hidden=n>0;$$('bu
 fb.onclick=function(e){var b=e.target.closest('button');if(b){f[b.dataset.g]=b.dataset.v;run()}};
 var hash=function(){var h=location.hash.slice(1);if(h&&$$('button',fb).some(function(x){return x.dataset.g==='t'&&x.dataset.v===h}))f.t=h;run()};addEventListener('hashchange',hash);hash()}
 var D=$('#find'),I=$('input',D),R=$('#res'),P=null;
-function line(p){var a=document.createElement('a'),s=document.createElement('span');a.href=p[2];a.textContent=p[0];s.textContent=p[1];a.append(s);return a}
+function line(p){var a=document.createElement('a'),s=document.createElement('span');a.href=p[2];a.textContent=p[0];s.textContent=p[1]+(p[4]?', '+p[4]:'');a.append(s);return a}
 function q(){if(!P)return;var n=function(t){return t.toLowerCase().replace(/[\u00d7-]/g,function(c){return c==='-'?' ':'x'}).replace(/(\d) x (\d)/g,'$1x$2')},w=n(I.value).split(/\s+/).filter(Boolean),r=P.filter(function(p){var t=n(p[0]+' '+p[1]+' '+p[3]);return w.every(function(x){return t.indexOf(x)>=0})});
 R.replaceChildren.apply(R,r.map(line));if(!r.length){var e=document.createElement('p');e.textContent='No plan matches that. Try a size such as 12x16, or a type such as sauna.';R.append(e)}}
 I.oninput=q;$$('[data-find]').forEach(function(b){b.onclick=function(){I.value='';D.showModal();I.focus();if(P)q();else fetch(D.dataset.list).then(function(r){return r.json()}).then(function(j){P=j;q()}).catch(function(){location.href='/plans/'})}});
