@@ -1,4 +1,6 @@
 
+.card h3,.hcard b,.info h1,.crumb{overflow-wrap:anywhere}
+.prod .info h1.listing-title{font-size:clamp(26px,2.6vw,38px);line-height:1.15}
 :root{--ink:#121418;--ink2:#3d434f;--mute:#6d727d;--line:#ddd6ca;--paper:#f7f4ee;--paper2:#ece7dd;--gold:#b8914a;--gold-t:#8a6a2f;--gold2:#dfc188;
 --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
 --r:6px;--ease:cubic-bezier(.2,.7,.2,1);--pad:clamp(20px,4.4vw,64px);--side:max(var(--pad),calc((100vw - 1312px)/2))}
